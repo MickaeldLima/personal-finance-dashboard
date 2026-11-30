@@ -1,0 +1,9 @@
+.conteudo-extrato {
+  padding: 20px;
+  margin: 0 30px;
+  background: #fff;
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 
+  5px 5px 20px rgba(0,0,0,0.1),   /* direita + embaixo */
+  -5px 5px 20px rgba(0,0,0,0.1);  /* esquerda + embaixo */
+}

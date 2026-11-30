@@ -1,0 +1,19 @@
+.div_grafico {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  padding: 30px;
+}
+
+.grafico {
+  flex: 1;
+  max-width: 50%;
+  height: 360px;          /* altura fixa igual para ambos */
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 
+    5px 5px 20px rgba(0,0,0,0.1),
+    -5px 5px 20px rgba(0,0,0,0.1);
+}
+

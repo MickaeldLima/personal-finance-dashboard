@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Financeiro</title>
+  <link rel="stylesheet" href="/assets/css/extrato.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/charts.css">
+  <link rel="stylesheet" href="/assets/css/fab.css">
+  <link rel="stylesheet" href="/assets/css/modal.css">
+  <link rel="stylesheet" href="/assets/css/periodo.css">
+  <link rel="stylesheet" href="/assets/css/responsividade.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" />
+</head>
+
+<body>
+  <header>
+    <div class="abas">
+      <button class="aba ativa" data-aba="dashboard">Dashboard</button>
+      <button class="aba" data-aba="extratos">Extratos</button>
+    </div>
+  </header>
+  <section id="dashboard" class="conteudo-aba ativa">
+    <main>
+      <section class="resumo">
+        <div class="card card-receita" data-tipo="ganho">
+          <h3>
+            <span class="material-symbols-outlined">trending_up</span> Receitas
+            <button class="detalhe-btn material-symbols-outlined">menu</button>
+          </h3>
+          <p class="ganhos">R$ 0,00</p>
+          <div class="tooltip-detalhe hidden"></div>
+        </div>
+
+        <div class="card card-despesa" data-tipo="gasto">
+          <h3>
+            <span class="material-symbols-outlined">trending_down</span> Despesas
+            <button class="detalhe-btn material-symbols-outlined">menu</button>
+          </h3>
+          <p class="gastos">R$ 0,00</p>
+          <div class="tooltip-detalhe hidden"></div>
+        </div>
+
+
+        <div class="card card-saldo">
+          <h3>
+            <span class="material-symbols-outlined">account_balance_wallet</span> Saldo
+          </h3>
+          <p class="saldo">R$ 0,00</p>
+        </div>
+      </section>
+
+      <!-- SELETOR DE PERÍODO (texto clicável) -->
+      <div class="periodo-bar">
+
+        <!-- Toggle de Modo de Visualização -->
+        <div class="modo-visualizacao-bar">
+          <div class="modo-toggle">
+            <label class="switch">
+              <input type="checkbox" id="toggleApenasPeriodo">
+              <span class="slider"></span>
+            </label>
+            <span class="modo-label" id="modoLabel">Total Acumulado</span>
+            <span class="material-symbols-outlined info-icon" title="Total Acumulado: Mostra seu saldo real considerando todo histórico&#10;Apenas Período: Mostra apenas movimentações do período selecionado">
+              info
+            </span>
+          </div>
+        </div>        
+
+        <div class="periodo-text" onclick="togglePeriodoMenu()">
+          <span class="label material-symbols-outlined">calendar_month</span>
+          <span id="periodoLabel" class="valor">Mês atual</span>
+          <span class="seta">▾</span>
+        </div>
+
+        <!-- MENU FLUTUANTE -->
+        <div class="periodo-menu hidden" id="periodoMenu">
+          <div onclick="selecionarPeriodo('mes', 'Mês atual')">Mês atual</div>
+          <div onclick="selecionarPeriodo('3meses', 'Últimos 3 meses')">Últimos 3 meses</div>
+          <div onclick="selecionarPeriodo('ano', 'Ano atual')">Ano atual</div>
+          <hr>
+          <div onclick="abrirPeriodoCustom()">Período personalizado</div>
+        </div>
+
+      </div>
+
+
+      <!-- MODAL PERÍODO PERSONALIZADO -->
+      <div id="modalPeriodo" class="modal hidden">
+        <div class="modal-content">
+
+          <header class="modal-header">
+            <h2>Selecionar período</h2>
+            <button class="btn-close" onclick="fecharModalPeriodo()">×</button>
+          </header>
+
+          <div class="form-group">
+            <label>Data inicial</label>
+            <input type="date" id="periodoInicio">
+          </div>
+
+          <div class="form-group">
+            <label>Data final</label>
+            <input type="date" id="periodoFim">
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-cancelar" onclick="fecharModalPeriodo()">Cancelar</button>
+            <button class="btn-salvar" onclick="aplicarPeriodoCustom()">Aplicar</button>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Gráficos -->
+    <div class="div_grafico">
+
+      <!-- Mostra gastos e lucros por período -->
+      <section class="grafico">
+        <h2 class="titulo_grafico">Por período</h2>
+        <canvas id="grafico"></canvas>
+      </section>
+      <!-- Mostra gastos por categoria, dentro do período -->
+      <section class="grafico">
+        <h2 class="titulo_grafico">Por categoria</h2>
+        <canvas id="graficoCategoria"></canvas>
+      </section>
+    </div>
+
+    <!-- BOTÃO + COM AÇÕES -->
+    <div class="fab-wrapper">
+
+      <button class="btn-add material-symbols-outlined" onclick="toggleFab()">menu</button>
+
+      <div class="fab-menu hidden" id="fabMenu">
+        <button class="fab-item material-symbols-outlined" onclick="novoRegistro()">add</button>
+        <button class="fab-item editar material-symbols-outlined" onclick="editarRegistros()">edit</button>
+      </div>
+
+    </div>
+
+    <!-- MODAL NOVO REGISTRO -->
+    <div id="modalRegistro" class="modal hidden">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h2>Novo Registro</h2>
+          <button class="btn-close" onclick="fecharModal()">×</button>
+        </header>
+
+        <form id="formRegistro">
+
+          <!-- Valor -->
+          <div class="form-group">
+            <label>Valor (R$)</label>
+            <input class="lista_registro" type="number" id="valor" step="0.01" required>
+          </div>
+
+          <!-- Tipo -->
+          <div class="form-group">
+            <label>Tipo</label>
+            <select class="lista_registro" id="tipo" required>
+              <option value="">Selecione</option>
+              <option value="ganho">Receita</option>
+              <option value="gasto">Despesa</option>
+            </select>
+          </div>
+
+          <!-- Forma de pagamento -->
+          <div class="form-group">
+            <label>Forma de pagamento</label>
+            <select class="lista_registro" id="pagamento">
+              <option value="pix">Pix</option>
+              <option value="debito">Débito</option>
+              <option value="credito">Crédito</option>
+              <option value="dinheiro">Dinheiro</option>
+            </select>
+          </div>
+
+          <!-- Método -->
+          <div class="form-group">
+            <label>Método do lançamento</label>
+            <select class="lista_registro" id="metodo">
+              <option value="avista">À vista</option>
+              <option value="parcelado">Parcelado</option>
+            </select>
+          </div>
+
+          <!-- Parcelamento -->
+          <div id="blocoParcelado" class="form-group">
+            <label>Número de parcelas</label>
+            <input class="lista_registro" type="number" id="parcelas" min="2" placeholder="Ex: 10">
+          </div>
+
+          <!-- Data do lançamento -->
+          <div class="form-group">
+            <label>Data do lançamento</label>
+            <input class="lista_registro" type="date" id="data" required>
+          </div>
+
+          <!-- Data efetiva -->
+          <div class="form-group">
+            <label>Data da cobrança</label>
+            <input class="lista_registro" type="date" id="dataEfetiva">
+          </div>
+
+          <!-- Categoria -->
+          <div class="form-group">
+            <label>Categoria</label>
+            <select class="lista_registro" id="categoria" required>
+              <option value="">Selecione</option>
+              <option>Alimentação</option>
+              <option>Moradia</option>
+              <option>Transporte</option>
+              <option>Saúde</option>
+              <option>Lazer</option>
+              <option>Assinaturas</option>
+              <option>Investimentos</option>
+              <option>Outros</option>
+            </select>
+          </div>
+
+          <!-- Recorrência -->
+          <div id="blocoRecorrencia" class="">
+
+            <div class="form-group">
+              <label>Frequência</label>
+              <select class="lista_registro" id="frequencia">
+                <option value="mensal">Mensal</option>
+                <option value="anual">Anual</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Quantidade de ocorrências</label>
+              <input class="lista_registro" type="number" id="qtdOcorrencias" min="1">
+            </div>
+
+            <div class="form-group">
+              <label>Data final</label>
+              <input class="lista_registro" type="date" id="dataFinal">
+            </div>
+
+          </div>
+
+          <!-- Descrição -->
+          <div class="form-group">
+            <label>Descrição / Observação</label>
+            <input class="lista_registro" type="text" id="descricao" placeholder="Ex: Compra notebook, conta de luz">
+          </div>
+
+          <!-- Ações -->
+          <div class="modal-actions">
+            <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+            <button type="submit" class="btn-salvar">Salvar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <div id="modalEditarLista" class="modal hidden">
+      <div class="modal-content">
+
+        <header class="modal-header">
+          <h2>Editar registros</h2>
+          <button class="btn-close" onclick="fecharModalEditarLista()">×</button>
+        </header>
+
+        <div class="lista-edicao" id="listaEdicao">
+          <!-- registros inseridos via JS -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="extratos" class="conteudo-aba hidden">
+    <!-- tabela de lançamentos -->
+    <div class="conteudo-extrato">
+      teste
+    </div>
+  </section>
+
+</body>
+<script type="module" src="/assets/js/main.js"></script>
+
+</html>

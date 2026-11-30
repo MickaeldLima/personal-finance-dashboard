@@ -1,0 +1,31 @@
+@media (max-width: 1024px) {
+  .div_grafico {
+    flex-direction: column;
+  }
+
+  .grafico {
+    max-width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 18px;
+    margin: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+  
+  .abas {
+    flex-direction: column;
+    width: 90%;
+  }
+  
+  .abas .aba {
+    padding: 12px;
+    text-align: center;
+  }  
+}

@@ -1,0 +1,195 @@
+header{
+  padding-top: 10px;
+  background: #0F172A;
+  border-radius: 0px 0px 35px 35px;
+}
+
+main {
+  padding: 20px;
+  margin: 0 30px;
+  background: #fff;
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 
+  5px 5px 20px rgba(0,0,0,0.1),   /* direita + embaixo */
+  -5px 5px 20px rgba(0,0,0,0.1);  /* esquerda + embaixo */
+}
+
+/* Container das abas */
+.abas {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px; /* espaço entre abas */
+  background-color: #0F172A; /* fundo cinza geral */
+  border-radius: 10px;
+  margin: 0 30px 0px;
+  max-width: 500px; /* evita ficar muito largo em telas grandes */
+
+}
+
+/* Estilo base de cada aba */
+.abas .aba {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px 10px 0px 0px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #ffffff; /* texto branco no estado normal */
+  background-color: #0F172A; /* fundo cinza */
+}
+
+/* Aba ativa: fundo branco, texto preto */
+.abas .aba.ativa {
+  background-color: #ffffff;
+  color: #1f1f1f;
+
+}
+
+/* Efeito hover */
+.abas .aba:not(.ativa):hover {
+  background-color: #334155;
+}
+
+.conteudo-aba {
+  display: none;
+}
+
+.conteudo-aba.ativa {
+  display: block;
+}
+
+/* Container do resumo */
+.resumo {
+  display: flex;
+  gap: 24px;
+  margin: 28px 0 36px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 16px; /* evita colar nas bordas em telas pequenas */
+}
+
+/* Estilo dos cards */
+.card {
+  flex: 1;
+  position: relative;
+  min-width: 180px;
+  text-align: center;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: #fff;
+  /* 👇 Borda sutil para destacar em fundo branco */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Efeito hover mais suave */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Cabeçalho do card */
+.card h3 {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.3px;
+}
+
+.card h3 .material-symbols-outlined {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Gradientes mais ricos */
+.card-receita h3 {
+  background:#4CAF50;
+}
+
+.card-despesa h3 {
+  background:#F44336;
+}
+
+.card-saldo h3 {
+  background: #0F172A;
+}
+
+/* Valor do card */
+.card p {
+  font-size: 26px;
+  font-weight: 700;
+  color: #333;
+  padding: 20px 16px;
+  margin: 0;
+  background: #fafafa;
+  /* 👇 Borda interna inferior para separar do cabeçalho */
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+/* Cores dos valores (opcional, mas elegante) */
+.ganhos {
+  color: #2E7D32;
+}
+
+.gastos {
+  color: #C62828;
+}
+
+.saldo {
+  color: #0F172A;
+}
+
+/* Botão de detalhe */
+.detalhe-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-size: 18px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.detalhe-btn:hover {
+  opacity: 1;
+}
+
+.tooltip-detalhe {
+  position: absolute;
+  top: 45px;
+  right: 10px;
+  background: #0F172A;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  z-index: 100;
+  min-width: 180px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.tooltip-detalhe.hidden {
+  display: none;
+}
+
+.tooltip-detalhe::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #2c3e50 transparent transparent transparent;
+}
